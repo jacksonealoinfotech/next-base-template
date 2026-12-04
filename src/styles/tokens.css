@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design System Tokens
+   Update these CSS custom properties to customize branding, colors, radii,
+   and shadows for any client project without touching component files.
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #14532d;
+  --color-primary-hover: #0f3f22;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #e9f5ee;
+
+  --color-secondary: #1c1917;
+  --color-secondary-hover: #292524;
+  --color-secondary-foreground: #faf9f6;
+
+  --color-accent: #b45309;
+  --color-accent-hover: #92400e;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #fef3c7;
+
+  /* Background & Surfaces */
+  --color-background: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f1ec;
+  --color-surface-subtle: #e9e6de;
+
+  /* High-Contrast Dark Surfaces */
+  --color-dark: #111311;
+  --color-dark-elevated: #1a1d1a;
+  --color-dark-foreground: #f5f4f0;
+  --color-dark-muted: #b0aea7;
+  --color-dark-border: #2a2e2a;
+
+  /* Typography Colors */
+  --color-foreground: #141413;
+  --color-muted: #55544f;
+  --color-subtle: #75736c;
+
+  /* Borders */
+  --color-border: #e4e1d8;
+  --color-border-strong: #ccc7bc;
+
+  /* Semantic Status Colors */
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-soft: #fee2e2;
+  --color-info: #1d4ed8;
+  --color-info-soft: #dbeafe;
+
+  /* Border Radius Scale */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadow Scale */
+  --shadow-xs: 0 1px 2px 0 rgb(20 20 19 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(20 20 19 / 0.06), 0 1px 2px -1px rgb(20 20 19 / 0.04);
+  --shadow-md: 0 6px 16px -4px rgb(20 20 19 / 0.08), 0 2px 6px -2px rgb(20 20 19 / 0.04);
+  --shadow-lg:
+    0 18px 40px -10px rgb(20 20 19 / 0.12), 0 6px 14px -6px rgb(20 20 19 / 0.05);
+  --shadow-card: 0 1px 2px rgb(20 20 19 / 0.04), 0 8px 24px -12px rgb(20 20 19 / 0.08);
+
+  /* Container Widths */
+  --container-narrow: 48rem;
+  --container-default: 78rem;
+  --container-wide: 88rem;
+
+  /* Layout Rhythm */
+  --header-height: 4.5rem;
+  --section-py-sm: 3.5rem;
+  --section-py-md: 5rem;
+  --section-py-lg: 6.5rem;
+  --section-py-xl: 8rem;
+}
