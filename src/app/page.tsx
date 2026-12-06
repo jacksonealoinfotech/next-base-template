@@ -1,40 +1,34 @@
-import type { Metadata } from 'next';
-import { siteConfig } from '@/config/site';
-import { constructMetadata } from '@/lib/seo';
-import {
-  AboutIntroSection,
-  CtaSection,
-  FaqSection,
-  FeaturedProjectsSection,
-  HeroSection,
-  ServicesOverviewSection,
-  StatsSection,
-  TestimonialsSection,
-  TrustedBrandsSection,
-  WhyChooseUsSection,
-  WorkProcessSection,
-} from '@/components/sections';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { Booking } from '@/components/sections/Booking';
+import { Hero } from '@/components/sections/Hero';
+import { InstagramFeed } from '@/components/sections/InstagramFeed';
+import { Manifesto } from '@/components/sections/Manifesto';
+import { Portfolio } from '@/components/sections/Portfolio';
+import { Services } from '@/components/sections/Services';
+import { Testimonials } from '@/components/sections/Testimonials';
+import { Traditions } from '@/components/sections/Traditions';
+import { VelocityMarquee } from '@/components/sections/VelocityMarquee';
+import { getInstagramFeed } from '@/lib/instagram';
 
-export const metadata: Metadata = constructMetadata({
-  title: siteConfig.seo.defaultTitle,
-  description: siteConfig.seo.defaultDescription,
-  path: '/',
-});
+export default async function HomePage() {
+  const instagram = await getInstagramFeed();
 
-export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <TrustedBrandsSection />
-      <AboutIntroSection />
-      <ServicesOverviewSection />
-      <WhyChooseUsSection />
-      <StatsSection />
-      <FeaturedProjectsSection />
-      <WorkProcessSection />
-      <TestimonialsSection />
-      <FaqSection />
-      <CtaSection />
+      <Header />
+      <main id="main">
+        <Hero />
+        <VelocityMarquee />
+        <Manifesto />
+        <Portfolio />
+        <Traditions />
+        <Services />
+        <InstagramFeed feed={instagram} />
+        <Testimonials />
+        <Booking />
+      </main>
+      <Footer />
     </>
   );
 }

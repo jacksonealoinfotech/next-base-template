@@ -2,55 +2,35 @@ import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { siteConfig } from '@/config/site';
 
-/**
- * Merges Tailwind utility classes safely, resolving class conflicts.
- */
+/** Merges Tailwind classes, resolving conflicts. */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-/**
- * Resolves a site-relative path into an absolute canonical URL.
- */
+/** Resolves a site-relative path into an absolute URL. */
 export function absoluteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${siteConfig.url}${normalized === '/' ? '' : normalized}`;
 }
 
-/**
- * Formats an ISO date string into a consistent human-readable date.
- */
-export function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) {
-    return dateString;
-  }
-
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(date);
+/** "2 days ago" style label for Instagram timestamps. */
+export function timeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  if (Number.isNaN(diff)) return '';
+  const days = Math.floor(diff / 86_400_000);
+  if (days < 1) return 'Today';
+  if (days === 1) return '1 day ago';
+  if (days < 7) return `${days} days ago`;
+  const weeks = Math.floor(days / 7);
+  if (weeks < 5) return weeks === 1 ? '1 week ago' : `${weeks} weeks ago`;
+  const months = Math.floor(days / 30);
+  return months <= 1 ? '1 month ago' : `${months} months ago`;
 }
 
-/**
- * Estimates reading time in minutes from structured text blocks.
- */
-export function calculateReadingTime(textBlocks: string[]): number {
-  const wordsPerMinute = 210;
-  const wordCount = textBlocks.join(' ').trim().split(/\s+/).filter(Boolean).length;
-
-  return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
-}
-
-/**
- * Converts a string into a URL-friendly slug.
- */
-export function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-');
+/** Compact number, e.g. 4115 → 4.1K */
+export function compactNumber(value: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value);
 }

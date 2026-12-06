@@ -1,49 +1,37 @@
 import { z } from 'zod';
 
-export const contactFormSchema = z.object({
+export const bookingSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, 'Please enter your full name (at least 2 characters).')
+    .min(2, 'Please enter your name.')
     .max(100, 'Name must be 100 characters or fewer.'),
-  email: z
-    .string()
-    .trim()
-    .min(1, 'Please enter your email address.')
-    .email('Please enter a valid email address.'),
   phone: z
     .string()
     .trim()
-    .max(30, 'Phone number is too long.')
-    .refine(
-      (value) => value === '' || /^[+\d\s().-]{7,30}$/.test(value),
-      'Please enter a valid phone number.',
-    )
-    .optional()
-    .or(z.literal('')),
-  company: z
-    .string()
-    .trim()
-    .max(100, 'Company name must be 100 characters or fewer.')
-    .optional()
-    .or(z.literal('')),
-  service: z.string().trim().min(1, 'Please select a service area.'),
-  budget: z.string().trim().optional().or(z.literal('')),
-  subject: z
-    .string()
-    .trim()
-    .min(3, 'Please include a short subject (at least 3 characters).')
-    .max(140, 'Subject must be 140 characters or fewer.'),
+    .regex(/^[+\d\s().-]{7,20}$/, 'Please enter a valid phone / WhatsApp number.'),
+  email: z
+    .union([z.literal(''), z.string().trim().email('Please enter a valid email.')])
+    .optional(),
+  category: z.string().trim().min(1, 'Please choose a shoot type.'),
+  date: z.string().trim().max(20).optional(),
+  city: z.string().trim().max(120).optional(),
   message: z
     .string()
     .trim()
-    .min(20, 'Please share a bit more detail (at least 20 characters).')
-    .max(3000, 'Message must be 3000 characters or fewer.'),
-  consent: z
-    .boolean()
-    .refine((value) => value === true, 'Please confirm you agree to our privacy policy.'),
-  // Honeypot field for spam bots; valid humans leave this empty.
-  website: z.string().max(0, 'Invalid submission.').optional().or(z.literal('')),
+    .max(2000, 'Please keep it under 2000 characters.')
+    .optional(),
+  /** Honeypot: real visitors never see or fill this. */
+  website: z.string().max(0).optional(),
 });
 
-export type ContactFormSchemaValues = z.infer<typeof contactFormSchema>;
+export type BookingValues = z.infer<typeof bookingSchema>;
+
+export type BookingStatus =
+  'delivered' | 'provider_not_configured' | 'validation_error' | 'rate_limited' | 'error';
+
+export interface BookingResult {
+  ok: boolean;
+  status: BookingStatus;
+  message: string;
+}

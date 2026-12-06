@@ -1,108 +1,126 @@
-import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { footerColumns } from '@/config/navigation';
-import { siteConfig } from '@/config/site';
-import { socialLinks } from '@/config/social';
-import { Container } from '@/components/ui/Container';
-import { SiteLogo } from './SiteLogo';
+'use client';
+
+import { useLenis } from 'lenis/react';
+import { ArrowUp } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  InstagramIcon,
+  Monogram,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from '@/components/ui/icons';
+import { EASE_CINEMA, Magnetic } from '@/components/ui/motion';
+import { navItems, siteConfig } from '@/config/site';
+
+const WORDMARK = 'CINEFLORA';
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const lenis = useLenis();
+  const socials = [
+    { label: 'Instagram', href: siteConfig.social.instagram, Icon: InstagramIcon },
+    { label: 'YouTube', href: siteConfig.social.youtube, Icon: YouTubeIcon },
+    { label: 'WhatsApp', href: siteConfig.contact.whatsappUrl(), Icon: WhatsAppIcon },
+  ];
 
   return (
-    <footer className="border-t border-dark-border bg-dark text-dark-foreground">
-      <Container className="py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Brand & Contact Summary */}
-          <div className="space-y-6 lg:col-span-5">
-            <SiteLogo tone="light" />
-            <p className="max-w-md text-sm leading-relaxed text-dark-muted">
-              {siteConfig.description}
-            </p>
-
-            <div className="space-y-2.5 text-sm text-dark-muted">
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center gap-2.5 transition-colors hover:text-dark-foreground"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden="true" />
-                <span>{siteConfig.contact.email}</span>
-              </a>
-              {siteConfig.contact.phone ? (
-                <a
-                  href={`tel:${siteConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                  className="flex items-center gap-2.5 transition-colors hover:text-dark-foreground"
-                >
-                  <Phone
-                    className="h-4 w-4 shrink-0 text-primary-soft"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.contact.phone}</span>
-                </a>
-              ) : null}
-              {siteConfig.address ? (
-                <p className="flex items-start gap-2.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-primary-soft"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {siteConfig.address.streetAddress},{' '}
-                    {siteConfig.address.addressLocality},{' '}
-                    {siteConfig.address.addressRegion} {siteConfig.address.postalCode}
-                  </span>
+    <footer className="relative overflow-hidden border-t border-white/10 bg-obsidian px-5 pt-20 pb-8 sm:px-10">
+      <div className="bg-kolam pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_top,black,transparent)] opacity-40" />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <Monogram className="h-12 w-12" />
+              <div>
+                <p className="font-serif text-xl font-semibold tracking-[0.2em] text-ivory">
+                  CINEFLORA FILM&apos;S
                 </p>
-              ) : null}
+                <p className="text-[10px] tracking-[0.25em] text-muted uppercase">
+                  {siteConfig.tagline}
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 font-tamil text-lg text-gold-light">
+              ஒவ்வொரு கணமும் ஒரு கதை
+            </p>
+            <p className="mt-1 text-sm text-ivory/55">Every moment is a story.</p>
+          </div>
+
+          <nav aria-label="Footer" className="md:col-span-3">
+            <p className="eyebrow mb-5">Explore</p>
+            <ul className="space-y-3 text-sm text-ivory/70">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 transition-colors hover:text-champagne"
+                  >
+                    <span className="h-px w-0 bg-champagne transition-all duration-300 group-hover:w-4" />
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-4">
+            <p className="eyebrow mb-5">Say vanakkam</p>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="block font-serif text-2xl text-ivory transition-colors hover:text-champagne"
+            >
+              {siteConfig.contact.email}
+            </a>
+            <p className="mt-2 text-sm text-ivory/55">{siteConfig.contact.serviceArea}</p>
+            <div className="mt-6 flex gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <Magnetic key={label} strength={0.5}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="glass flex h-12 w-12 items-center justify-center rounded-full text-ivory transition-colors hover:border-champagne/50 hover:text-champagne"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                </Magnetic>
+              ))}
             </div>
           </div>
-
-          {/* Configurable Footer Columns */}
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
-            {footerColumns.map((column) => (
-              <div key={column.title}>
-                <h2 className="font-mono text-xs font-medium tracking-[0.14em] text-dark-muted uppercase">
-                  {column.title}
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="inline-flex items-center gap-1 text-sm text-dark-foreground/85 transition-colors hover:text-white"
-                      >
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Bottom Legal & Social Row */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-dark-border pt-8 text-xs text-dark-muted sm:flex-row sm:items-center">
-          <p>
-            © {currentYear} {siteConfig.legalName}. All rights reserved.
-          </p>
-
-          <ul className="flex flex-wrap items-center gap-5">
-            {socialLinks.map((social) => (
-              <li key={social.platform}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-dark-foreground"
-                >
-                  <span>{social.label}</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        {/* Giant wordmark */}
+        <div className="mt-20 flex overflow-hidden select-none" aria-hidden="true">
+          {WORDMARK.split('').map((letter, i) => (
+            <motion.span
+              key={`${letter}-${i}`}
+              className="text-gold flex-1 text-center font-serif text-[15.5vw] leading-[0.85] font-semibold xl:text-[13.5rem]"
+              initial={{ y: '100%', opacity: 0 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 1.1, ease: EASE_CINEMA, delay: i * 0.05 }}
+            >
+              {letter}
+            </motion.span>
+          ))}
         </div>
-      </Container>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} Cineflora Film&apos;s. All rights reserved.</p>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={() => lenis?.scrollTo(0, { duration: 2.2 })}
+              className="group flex items-center gap-3 tracking-[0.25em] uppercase transition-colors hover:text-champagne"
+            >
+              Back to top
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:border-champagne">
+                <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+          </Magnetic>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -1,124 +1,109 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
-import type { ReactNode } from 'react';
-import { siteConfig } from '@/config/site';
 import {
-  buildLocalBusinessJsonLd,
-  buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
-} from '@/lib/seo';
-import { absoluteUrl } from '@/lib/utils';
-import { MotionProvider } from '@/components/animations/MotionProvider';
-import { PageTransition } from '@/components/animations/PageTransition';
-import { Footer } from '@/components/layout/Footer';
-import { Header } from '@/components/layout/Header';
-import { SkipToContent } from '@/components/layout/SkipToContent';
-import { JsonLd } from '@/components/seo/JsonLd';
-import { BackToTop } from '@/components/ui/BackToTop';
+  Cormorant_Garamond,
+  Noto_Serif_Tamil,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
+import type { ReactNode } from 'react';
+import { Experience } from '@/components/providers/Experience';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const newsreader = Newsreader({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-newsreader',
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+const tamil = Noto_Serif_Tamil({
+  subsets: ['tamil'],
+  weight: ['400', '500', '600'],
+  variable: '--font-noto-tamil',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FAF9F6',
+  themeColor: '#0A0A0C',
+  colorScheme: 'dark',
 };
+
+const title = "Cineflora Film's | Tamil Wedding Photography & Cinema, Tamil Nadu";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.seo.defaultTitle,
-    template: siteConfig.seo.titleTemplate,
-  },
-  description: siteConfig.seo.defaultDescription,
-  keywords: siteConfig.seo.keywords,
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  creator: siteConfig.name,
-  publisher: siteConfig.legalName,
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  title: { default: title, template: "%s | Cineflora Film's" },
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  applicationName: siteConfig.name,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    locale: siteConfig.seo.locale,
+    locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: siteConfig.seo.defaultTitle,
-    description: siteConfig.seo.defaultDescription,
-    images: [
-      {
-        url: absoluteUrl(siteConfig.seo.ogImage),
-        width: 1200,
-        height: 630,
-        alt: siteConfig.seo.defaultTitle,
-      },
-    ],
+    title,
+    description: siteConfig.description,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.seo.defaultTitle,
-    description: siteConfig.seo.defaultDescription,
-    images: [absoluteUrl(siteConfig.seo.ogImage)],
-    ...(siteConfig.seo.twitterHandle ? { creator: siteConfig.seo.twitterHandle } : {}),
+  twitter: { card: 'summary_large_image', title, description: siteConfig.description },
+  robots: { index: true, follow: true },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${siteConfig.url}/#studio`,
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/opengraph-image.jpg`,
+  email: siteConfig.contact.email,
+  telephone: siteConfig.contact.phoneDisplay,
+  areaServed: ['Tamil Nadu', 'India', 'Worldwide'],
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? {
-        verification: {
-          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-        },
-      }
-    : {}),
+  sameAs: [siteConfig.social.instagram, siteConfig.social.youtube],
+  knowsAbout: [
+    'Tamil wedding photography',
+    'Wedding cinematography',
+    'Model portfolio photography',
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      lang="en-IN"
+      className={`${jakarta.variable} ${cormorant.variable} ${tamil.variable}`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
-        <JsonLd data={buildOrganizationJsonLd()} />
-        <JsonLd data={buildWebSiteJsonLd()} />
-        <JsonLd data={buildLocalBusinessJsonLd()} />
-
-        <MotionProvider>
-          <SkipToContent />
-          <Header />
-          <main id="main-content" className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
-          <BackToTop />
-        </MotionProvider>
+      <body className="min-h-screen bg-obsidian font-sans text-ivory antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+        <a
+          href="#main"
+          className="fixed top-3 left-3 z-[300] -translate-y-24 rounded-lg bg-champagne px-4 py-2 text-sm font-semibold text-obsidian focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Experience>{children}</Experience>
       </body>
     </html>
   );
